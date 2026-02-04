@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kiếm tiền online - Xem quảng cáo &amp; Link</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Kiếm tiền online</h1>
+    <div class="user-area">
+      <span id="points">— điểm</span>
+      <button id="btn-dark" class="btn small">Chế độ tối</button>
+      <button id="btn-logout" class="btn small">Đăng xuất</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="auth" id="auth-section">
+      <h2>Chào mừng</h2>
+      <div class="row">
+        <a href="login.html" class="btn">Đăng nhập</a>
+      </div>
+      <p class="muted">Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="profile">
+        <div>
+          <strong id="display-email"></strong>
+          <div class="small muted">Số dư: <span id="display-points">0</span> điểm</div>
+        </div>
+        <div>
+          <button id="btn-withdraw" class="btn">Rút điểm</button>
+        </div>
+      </div>
+
+      <div class="tasks">
+        <div class="task-card">
+          <h3>Xem quảng cáo</h3>
+          <p>Click → chờ 10s → captcha → nhận điểm</p>
+          <button id="task-ad" class="btn">Bắt đầu</button>
+          <div class="progress" aria-hidden="true"><i id="ad-progress"></i></div>
+        </div>
+
+        <div class="task-card">
+          <h3>Vượt link rút gọn</h3>
+          <p>Click → verify → redirect → quay lại → hoàn thành</p>
+          <button id="task-short" class="btn">Mở link rút gọn</button>
+        </div>
+
+        <div class="task-card">
+          <h3>Shopee Affiliate</h3>
+          <p>Click affiliate → captcha → nhận điểm</p>
+          <button id="task-shopee" class="btn">Mở Shopee</button>
+        </div>
+      </div>
+
+      <section class="history">
+        <h3>Lịch sử</h3>
+        <ul id="history-list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer muted">Màu chủ đạo: #4fd1c5 • Background: #f7fffd</footer>
+
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+  <div id="modal-captcha" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>Xác nhận Captcha</h3>
+      <p class="muted">Vui lòng hoàn thành captcha để nhận điểm.</p>
+      <div class="recaptcha" id="recaptcha-container"></div>
+      <div class="actions">
+        <button id="modal-cancel" class="btn outline">Huỷ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

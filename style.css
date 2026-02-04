@@ -1,0 +1,79 @@
+:root{
+  --primary: #4fd1c5;
+  --bg: #f7fffd;
+  --button: #38b2ac;
+  --muted: #6b7280;
+}
+/* Dark mode variables */
+.dark{
+  --primary: #1f6f6a;
+  --bg: #071818;
+  --button: #0ea5a4;
+  --muted: #9ca3af;
+  color: #e6fffb;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,Segoe UI,Roboto,Arial;background:var(--bg);color:#07323a;margin:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:linear-gradient(90deg,var(--primary)10%,#e6fbf9);box-shadow:0 2px 6px rgba(6,12,15,0.04)}
+.topbar h1{margin:0;font-size:18px}
+.container{max-width:980px;margin:20px auto;padding:16px}
+.auth,input{display:block}
+input{width:100%;padding:10px;margin:8px 0;border:1px solid #dbeede;border-radius:8px;background:white}
+.row{display:flex;gap:8px}
+.btn{background:var(--button);color:white;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;transition:transform .12s ease,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(8,20,20,0.08)}
+.btn.small{padding:6px 8px;border-radius:6px}
+.btn.outline{background:transparent;color:var(--button);border:1px solid var(--button)}
+.hidden{display:none}
+.profile{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.tasks{display:flex;gap:12px;flex-wrap:wrap}
+.task-card{flex:1 1 220px;background:white;padding:16px;border-radius:12px;box-shadow:0 6px 20px rgba(11,20,20,0.04);transition:transform .16s ease}
+.task-card:hover{transform:translateY(-6px)}
+.history{margin-top:18px}
+.history ul{list-style:none;padding:0}
+.history li{background:white;padding:10px;margin-bottom:8px;border-radius:8px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.verify-box{max-width:520px;margin:40px auto;padding:20px;background:white;border-radius:12px;box-shadow:0 10px 30px rgba(2,8,8,0.04);text-align:center}
+footer.footer{padding:12px;text-align:center;color:var(--muted)}
+
+/* Progress bar inside task card */
+.progress {
+  height:10px;background:#eefcfb;border-radius:8px;overflow:hidden;margin-top:10px;
+}
+.progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--button));transition:width .2s linear}
+
+/* Toast notifications */
+.toast-wrap{position:fixed;right:16px;bottom:16px;z-index:1200;display:flex;flex-direction:column;gap:8px}
+.toast{background:white;padding:10px 14px;border-radius:8px;box-shadow:0 6px 20px rgba(2,8,8,0.12);min-width:200px;color:#07323a;display:flex;align-items:center;gap:8px}
+.toast.success{border-left:4px solid #16a34a}
+.toast.error{border-left:4px solid #dc2626}
+.toast.info{border-left:4px solid #2563eb}
+.toast .msg{flex:1}
+
+/* Modal for captcha popup */
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,7,0.6);display:flex;align-items:center;justify-content:center;z-index:1300}
+.modal{background:var(--bg);padding:18px;border-radius:12px;max-width:420px;width:92%;box-shadow:0 12px 40px rgba(2,8,8,0.5);text-align:center}
+.modal h3{margin:0 0 8px}
+.recaptcha{display:flex;justify-content:center;margin:12px 0}
+.modal .actions{margin-top:12px;display:flex;gap:8px;justify-content:center}
+
+/* Loader / spinner */
+.loader{width:36px;height:36px;border-radius:50%;border:4px solid rgba(0,0,0,0.08);border-top-color:var(--primary);animation:spin .9s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Improve mobile spacing */
+@media (max-width:420px){
+  .topbar h1{font-size:16px}
+  .container{margin:12px}
+  .task-card{padding:12px}
+}
+
+/* Responsive */
+@media (max-width:720px){
+  .tasks{flex-direction:column}
+  .container{padding:10px}
+}
+
+/* simple animation for buttons */
+button:active{transform:translateY(0)}

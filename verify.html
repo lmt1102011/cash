@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Verify - Vượt link</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+  <main class="container">
+    <section class="verify-box">
+      <h2>Vượt link rút gọn</h2>
+      <p id="countdown">Chuẩn bị redirect trong <span id="seconds">3</span>s…</p>
+      <p class="muted">Bạn sẽ được chuyển tới link rút gọn. Sau khi quay lại, nhấn "Hoàn thành" để nhận điểm.</p>
+      <div class="row">
+        <button id="btn-complete" class="btn" disabled>Hoàn thành</button>
+      </div>
+      <p id="status" class="muted"></p>
+    </section>
+  </main>
+
+  <div id="modal-captcha" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>Xác nhận Captcha</h3>
+      <p class="muted">Vui lòng hoàn thành captcha để nhận điểm.</p>
+      <div class="recaptcha" id="recaptcha-container"></div>
+      <div class="actions">
+        <button id="modal-cancel" class="btn outline">Huỷ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
